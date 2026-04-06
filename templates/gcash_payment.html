@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GCash Secure Payment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #007dfe; height: 100vh; display: flex; align-items: center; justify-content: center; font-family: sans-serif; }
+        .payment-card { width: 400px; border-radius: 20px; border: none; background: white; }
+        .gcash-header { background: #007dfe; color: white; padding: 20px; border-radius: 20px 20px 0 0; text-align: center; }
+        .btn-gcash { background: #007dfe; color: white; font-weight: bold; border-radius: 50px; padding: 12px; }
+        .btn-gcash:hover { background: #0056b3; color: white; }
+    </style>
+</head>
+<body>
+<div class="card shadow-lg payment-card">
+    <div class="gcash-header">
+        <h3 class="mb-0">GCash</h3>
+        <small>Official Payment Portal</small>
+    </div>
+    <div class="card-body p-4">
+        <div class="alert alert-info py-2 small text-center">
+            Merchant: <strong>PARKTOLL SYSTEM</strong>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">MOBILE NUMBER</label>
+                <input type="text" name="gcash_number" class="form-control form-control-lg" placeholder="0917 XXX XXXX" required pattern="09[0-9]{9}">
+                <div class="form-text small">Enter your 11-digit GCash number.</div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label small fw-bold text-muted">AMOUNT TO PAY</label>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-white border-end-0">₱</span>
+                    <input type="number" name="amount" class="form-control border-start-0" value="25.00" readonly>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-gcash w-100 mb-3">NEXT</button>
+
+            <div class="text-center">
+                <a href="{{ url_for('transaction_page', search=ticket.transaction_no) }}" class="text-muted small text-decoration-none">Cancel Transaction</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
