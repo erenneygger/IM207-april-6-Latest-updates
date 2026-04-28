@@ -90,12 +90,34 @@ def register():
             return redirect(url_for("register"))
         new_user = User(fullname=request.form.get("fullname"), username=request.form.get("username"), email=email,
                         password=request.form.get("password"), category="User")
-        db.session.add(new_user);
+        db.session.add(new_user)
         db.session.commit()
         flash("Registration successful!", "success")
         return redirect(url_for("login"))
     return render_template("register.html")
 
+
+# --- UPDATED FORGOT PASSWORD ROUTE FOR DEMO ---
+@app.route("/forgot_password", methods=["GET", "POST"])
+def forgot_password():
+    if request.method == "POST":
+        email = request.form.get("email").strip().lower()
+        user = User.query.filter_by(email=email).first()
+
+        if user:
+            # INSTANT RESET: Updates DB directly for demo purposes
+            user.password = "123456"
+            db.session.commit()
+            flash("Demo Mode: Password has been reset to 123456", "success")
+        else:
+            flash("Email not found in our records.", "danger")
+
+        return redirect(url_for("forgot_password"))
+
+    return render_template("forgot_password.html")
+
+
+# ----------------------------------------------
 
 # ==========================================================
 # STAFF & USER WORKFLOWS
@@ -130,7 +152,7 @@ def ticketing_stafforig():
         new_t = Ticket(transaction_no=txn_id, username=session["username"], plate_number=request.form["plate"],
                        vehicle_type=v_type, slot=slot_idx, status="Not Paid",
                        discount_type=request.form.get("discount_type", "none"))
-        db.session.add(new_t);
+        db.session.add(new_t)
         db.session.commit()
         return redirect(url_for("ticket", ticket_id=new_t.id))
     return render_template("ticketing_stafforig.html")
@@ -145,7 +167,7 @@ def ticketing_staff():
                        vehicle_type=request.form.get("vehicle_type"), slot=int(request.form.get("manual_slot") or 1),
                        booking_date=request.form.get("booking_date"), planned_in=request.form.get("time_in"),
                        planned_out=request.form.get("time_out"))
-        db.session.add(new_t);
+        db.session.add(new_t)
         db.session.commit()
         return redirect(url_for("ticket", ticket_id=new_t.id))
     data = {"plate": request.args.get('plate', ''), "pre_type": request.args.get('pre_type', 'car'),
@@ -240,7 +262,7 @@ def customer_data():
 @app.route("/dashboard")
 def admin_dashboard():
     if session.get("category") != "Admin": return redirect(url_for("login"))
-    all_tix = Ticket.query.all();
+    all_tix = Ticket.query.all()
     active_v = Ticket.query.filter_by(exit_time=None).all()
     return render_template("dashboard.html", total=len(all_tix), active=len(active_v),
                            income=sum(t.total_paid for t in all_tix),
@@ -292,7 +314,7 @@ def active_slots_user():
 def exit_vehicle(ticket_id):
     t_data = Ticket.query.get(ticket_id)
     if t_data and not t_data.exit_time:
-        t_data.exit_time = datetime.now();
+        t_data.exit_time = datetime.now()
         db.session.commit()
     return redirect(url_for("staff_home" if session.get('category') == 'Staff' else "admin_home"))
 
@@ -311,7 +333,7 @@ def admin_home():
 
 @app.route("/logout")
 def logout():
-    session.clear();
+    session.clear()
     return redirect(url_for("login"))
 
 

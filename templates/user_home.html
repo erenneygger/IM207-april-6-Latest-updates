@@ -11,8 +11,9 @@
         :root {
             --navbar-dark: #112d4e;
             --accent-blue: #007bff;
-            --gradient-light: #b2e2f2;
-            --gradient-dark: #6eb7e3;
+            /* Updated footer variables to match header dark blue */
+            --footer-gradient-start: #112d4e;
+            --footer-gradient-end: #1a4373;
         }
 
         body {
@@ -26,16 +27,17 @@
             position: relative;
         }
 
-        /* THE FOOTER GRADIENT - Fixed implementation */
+        /* THE FOOTER GRADIENT - Now Dark Blue matching Header */
         body::after {
             content: "";
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 40vh; /* Adjust how high the blue goes */
-            background: linear-gradient(to top, var(--gradient-dark) 0%, var(--gradient-light) 40%, transparent 100%);
-            z-index: -1; /* Keeps it behind everything */
+            height: 35vh; /* How high the blue rises from the bottom */
+            /* Gradient from dark blue to transparent */
+            background: linear-gradient(to top, var(--footer-gradient-start) 0%, var(--footer-gradient-end) 30%, transparent 100%);
+            z-index: -1;
         }
 
         /* NAVBAR */
@@ -96,7 +98,7 @@
             border-radius: 15px;
             padding: 45px 20px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
             transition: 0.3s;
             text-decoration: none;
             color: #333;
@@ -109,7 +111,7 @@
 
         .feature-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
         }
 
         .card-icon {
@@ -140,7 +142,7 @@
             align-items: center;
             gap: 10px;
             text-transform: uppercase;
-            margin-top: auto; /* Pushes to bottom of card */
+            margin-top: auto;
         }
 
         .go-link i {
@@ -165,7 +167,7 @@
     </nav>
 
     <div class="hero-container">
-        <img src="{{ url_for('static', filename='images/parking.jpg') }}" class="hero-image">
+        <img src="{{ url_for('static', filename='images/parking.jpg') }}" class="hero-image" alt="Parking Hero">
     </div>
 
     <div class="container cards-overlay">

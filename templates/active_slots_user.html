@@ -144,6 +144,10 @@
             <input type="hidden" name="pre_type" id="final_type" value="{{ filter_type if filter_type != 'all' else 'car' }}">
             <input type="hidden" name="pre_slot" id="final_slot" value="">
 
+            <div class="parking-aisle">
+                <i class="fas fa-chevron-left me-3"></i> DRIVEWAY - ONE WAY <i class="fas fa-chevron-left ms-3"></i>
+            </div>
+
             <div class="{% if filter_type == 'motorcycle' %}restricted{% endif %}">
                 <h5 class="text-secondary fw-bold"><i class="fas fa-car"></i> Car Parking (Zone A)</h5>
                 <div class="parking-grid">
@@ -192,6 +196,10 @@
                         </div>
                     {% endfor %}
                 </div>
+            </div>
+
+            <div class="parking-aisle">
+                <i class="fas fa-chevron-left me-3"></i> DRIVEWAY - ONE WAY <i class="fas fa-chevron-left ms-3"></i>
             </div>
 
             <div class="text-center mt-5 pt-3 border-top">

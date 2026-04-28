@@ -9,8 +9,8 @@
 
     <style>
         body {
-            /* REPLACED PLAIN COLOR WITH GRADIENT */
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #6dd5ed 100%);
+            /* Consistent Gradient with your other pages */
+            background: linear-gradient(135deg, #112d4e 0%, #1e3c72 50%, #007bff 100%);
             background-size: cover;
             background-attachment: fixed;
             height: 100vh;
@@ -18,28 +18,38 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         .login-container {
-            max-width: 600px;
+            max-width: 450px; /* Slightly narrowed for a cleaner look */
             width: 90%;
             padding: 40px;
-            background: white; /* Kept white as requested */
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Stronger shadow for depth */
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
             text-align: center;
         }
         .login-title {
-            color: #007bff;
-            font-weight: 600;
-            font-size: 22px;
+            color: #112d4e;
+            font-weight: 700;
+            font-size: 24px;
         }
         .form-control {
             border-radius: 30px;
+            padding: 12px 20px;
         }
         .btn-login {
             border-radius: 30px;
-            background: #2188ff;
+            background: linear-gradient(to right, #112d4e, #007bff);
             border: none;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
             color: white;
         }
         .logo-img {
@@ -52,7 +62,16 @@
             top: 50%;
             transform: translateY(-50%);
             cursor: pointer;
-            color: #333;
+            color: #666;
+        }
+        .forgot-link {
+            color: #007bff;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .forgot-link:hover {
+            color: #112d4e;
+            text-decoration: underline !important;
         }
     </style>
 </head>
@@ -69,7 +88,7 @@
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}
             {% for category, msg in messages %}
-              <div class="alert alert-{{ category }} py-1">{{ msg }}</div>
+              <div class="alert alert-{{ category }} py-2 small">{{ msg }}</div>
             {% endfor %}
           {% endif %}
         {% endwith %}
@@ -84,8 +103,8 @@
                 <input id="login-password" type="password" class="form-control px-4"
                        name="password" placeholder="Password" required>
                 <span class="toggle-pass" onclick="togglePassword('login-password')">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                         stroke="#333" stroke-width="2" stroke-linecap="round"
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
                          stroke-linejoin="round">
                         <path d="M1 12s4.5-8 11-8 11 8 11 8-4.5 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
@@ -95,27 +114,27 @@
 
             <div class="form-check text-start ms-1 mb-3">
                 <input class="form-check-input" type="checkbox" id="remember">
-                <label class="form-check-label" for="remember">
+                <label class="form-check-label text-muted" for="remember" style="font-size: 13px;">
                     Remember me
                 </label>
             </div>
 
-            <button type="submit" class="btn btn-login btn-primary w-100 mb-2">
+            <button type="submit" class="btn btn-login w-100 mb-3 shadow-sm">
                 Login
             </button>
         </form>
 
         <div class="text-center">
-            <a href="/forgot_password" class="text-decoration-none" style="font-size: 13px;">
+            <a href="{{ url_for('forgot_password') }}" class="forgot-link text-decoration-none" style="font-size: 13px;">
                 Forgot Password?
             </a>
         </div>
 
-        <hr>
+        <hr class="my-4">
 
-        <p style="font-size: 14px;">
+        <p style="font-size: 14px;" class="mb-0">
             Don't have an account?
-            <a href="/register">Signup</a>
+            <a href="/register" class="forgot-link text-decoration-none">Signup</a>
         </p>
     </div>
 
